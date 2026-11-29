@@ -206,7 +206,7 @@ export const experience: ExperienceItem[] = [
     company: 'Inscend',
     role: 'Product Manager, AI Commerce',
     period: 'Nov 2025 – Nov 2026 · Concluded',
-    summary: 'Worked on an AI-powered, Shopify-connected B2B commerce product for ecommerce merchants. Led product discovery, engineering coordination and merchant pilots, engaged 50+ founders, built a merchant-focused audience of 3,000+ through a newsletter and articles shared with 19,000+ followers, and started the Shopify Builders Waterloo community. Supported early paying customers and helped establish a development and referral agreement with SHOPLINE intended to support access to more than 600,000 merchants. Finalist at SAAS NORTH AI PitchFest and OBSIDI BFUTR 2026.',
+    summary: 'Worked on an AI-powered, Shopify-connected B2B commerce product for ecommerce merchants. Led product discovery, engineering coordination and merchant pilots, engaged 50+ founders, built a merchant-focused audience of 3,000+ through a newsletter and articles shared with 19,000+ followers. Supported early paying customers and helped establish a development and referral agreement with SHOPLINE intended to support access to more than 600,000 merchants. Finalist at SAAS NORTH AI PitchFest and OBSIDI BFUTR 2026.',
     tags: ['Product Discovery', 'Ecommerce Technology', 'Team Leadership'],
   },
   {
@@ -354,7 +354,7 @@ export const projects: Project[] = [
   {
     title: 'Inscend',
     category: 'Software & Product Development',
-    blurb: 'A past venture (Nov 2025 – Nov 2026): an AI-powered, Shopify-connected B2B commerce product for ecommerce merchants. Led product discovery and engineering coordination, engaged 50+ founders, built a 3,000+ merchant-focused audience through a newsletter and articles shared with 19,000+ followers, started Shopify Builders Waterloo, and helped establish a SHOPLINE development and referral agreement intended to support access to more than 600,000 merchants. Finalist at SAAS NORTH AI PitchFest and OBSIDI BFUTR 2026.',
+    blurb: 'A past venture (Nov 2025 – Nov 2026): an AI-powered, Shopify-connected B2B commerce product for ecommerce merchants. Led product discovery and engineering coordination, engaged 50+ founders, built a 3,000+ merchant-focused audience through a newsletter and articles shared with 19,000+ followers and helped establish a SHOPLINE development and referral agreement intended to support access to more than 600,000 merchants. Finalist at SAAS NORTH AI PitchFest and OBSIDI BFUTR 2026.',
     href: 'https://www.inscend.io/',
     tags: ['Ecommerce', 'Product', 'Shopify'],
     badge: 'Past Venture',
