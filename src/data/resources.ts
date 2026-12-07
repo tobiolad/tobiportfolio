@@ -29,7 +29,7 @@ export const resources: Resource[] = [
       'Editable Excel scorecard and worked results',
       'Reference answers, scoring guide and experiment limitations',
     ],
-    attribution: 'Independent experiment by Tobi Oladimeji · Data, Made Simple',
+    attribution: 'Independent experiment by Tobi Oladimeji · Data Made Simple',
     kitUid: import.meta.env.VITE_KIT_AI_EVALUATION_UID,
     kitScript: import.meta.env.VITE_KIT_AI_EVALUATION_SCRIPT,
     kitShareUrl: import.meta.env.VITE_KIT_AI_EVALUATION_URL,

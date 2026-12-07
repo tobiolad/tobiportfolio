@@ -99,6 +99,7 @@ export interface NewsletterEdition {
 export interface Newsletter {
   title: string;
   description: string;
+  cover: string;
   href: string;
   linkLabel: string;
   editions: NewsletterEdition[];
@@ -526,7 +527,8 @@ export const publications: Publication[] = [
 
 export const newsletter: Newsletter = {
   title: 'Data Made Simple',
-  description: 'Data Made Simple is a weekly note on how data, analytics, and AI show up in real work, based on lessons I’ve learned.',
+  description: 'A weekly note on how data, analytics, and AI show up in real work, based on lessons I’ve learned.',
+  cover: '/images/data-made-simple.webp',
   href: 'https://www.linkedin.com/newsletters/data-made-simple-7416025825822617600',
   linkLabel: 'Read on LinkedIn',
   editions: [

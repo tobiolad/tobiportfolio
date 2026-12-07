@@ -67,7 +67,7 @@ const KitForm = ({ resource }: { resource: Resource }) => {
       </a>}
       {!shareUrl && <p>Download delivery is being set up. No email is collected here yet.</p>}
       {shareUrl && <p>Request the toolkit by email. Joining the newsletter is a separate, optional choice.</p>}
-      <p><a className="text-link" href={newsletterUrl ?? newsletter.href} target="_blank" rel="noopener noreferrer">{newsletterUrl ? 'Subscribe to Data, Made Simple (optional)' : 'Explore Data, Made Simple on LinkedIn'} <IconArrowUpRight /></a></p>
+      <p><a className="text-link" href={newsletterUrl ?? newsletter.href} target="_blank" rel="noopener noreferrer">{newsletterUrl ? `Subscribe to ${newsletter.title} (optional)` : `Explore ${newsletter.title} on LinkedIn`} <IconArrowUpRight /></a></p>
     </div>
   );
 };
@@ -142,10 +142,13 @@ const Resources = () => {
 
   return (
     <section id="resources" className="section shell resource-section" aria-labelledby="resources-title">
-      <header className="section-head">
-        <p className="eyebrow">Data, Made Simple · Resources</p>
-        <h2 id="resources-title">Practical kits for data, AI and product.</h2>
-        <p>Free templates, experiments and tools from my independent work. Use them, adapt them, and build on them.</p>
+      <header className="resource-header">
+        <div className="section-head">
+          <p className="eyebrow">Free resources</p>
+          <h2 id="resources-title">{newsletter.title}</h2>
+          <p>Practical kits, experiments and templates for working with data, AI and product.</p>
+        </div>
+        <img className="newsletter-cover" src={newsletter.cover} alt="" width="1920" height="1080" loading="lazy" />
       </header>
       <div className="resource-grid" id="resource-grid">
         {visible.map(resource => <ResourceCard key={resource.slug} resource={resource} />)}
