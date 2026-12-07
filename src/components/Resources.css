@@ -45,6 +45,10 @@
 .resource-details .resource-format { font: 11px var(--mono); }
 .resource-delivery { margin-top: 18px; }
 .resource-delivery a { color: var(--accent); }
+.resource-delivery .resource-form a[href^="https://www.linkedin.com/newsletters/"] {
+  color: #000;
+  font-weight: 700;
+}
 .resource-form { max-width: 100%; }
 .resource-form:empty { display: none; }
 .resource-show-all { margin-top: 14px; }

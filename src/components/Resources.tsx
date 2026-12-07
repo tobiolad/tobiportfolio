@@ -110,7 +110,6 @@ const ResourceCard = ({ resource }: { resource: Resource }) => {
           aria-controls={id + '-details'} onClick={() => { setHasOpened(true); setExpanded(v => !v); }}>
           {expanded ? 'Close toolkit' : 'Explore toolkit'} <span aria-hidden="true">{expanded ? '−' : '+'}</span>
         </button>
-        <a className="text-link" href={'#' + id} aria-label={'Direct link to ' + resource.title} onClick={() => { setHasOpened(true); setExpanded(true); }}>Direct link <IconArrowUpRight /></a>
       </div>
       <div id={id + '-details'} hidden={!expanded}>
         <div className="resource-details">
