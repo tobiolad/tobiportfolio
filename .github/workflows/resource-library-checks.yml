@@ -1,0 +1,27 @@
+name: Resource library checks
+
+on:
+  push:
+    branches:
+      - feature/resource-library
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: yarn
+      - name: Install locked dependencies
+        run: yarn install --frozen-lockfile
+      - name: ESLint
+        run: yarn lint
+      - name: TypeScript and Vite build
+        if: ${{ !cancelled() }}
+        run: yarn build

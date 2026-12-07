@@ -873,6 +873,18 @@ button.text-link:hover {
   }
 }
 
+.newsletter-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: #000;
+}
+
+.newsletter-card .newsletter-cover {
+  margin-bottom: 20px;
+}
+
 .newsletter-card {
   display: grid;
   grid-template-columns: 1fr 1fr;

@@ -1,11 +1,13 @@
 export interface Resource {
   slug: string;
-  category: 'AI' | 'Data' | 'Product';
+  category: 'Data analytics' | 'Data engineering' | 'Artificial Intelligence' | 'AI evaluation' | 'Product management' | 'Software development' | 'Business automation' | 'Professional development';
   title: string;
   description: string;
   format: string;
   date: string;
   includes: string[];
+  preview?: { src: string; alt: string };
+  attribution?: string;
   kitUid?: string;
   kitScript?: string;
   kitShareUrl?: string;
@@ -16,9 +18,9 @@ export interface Resource {
 export const resources: Resource[] = [
   {
     slug: 'ai-evaluation-toolkit',
-    category: 'AI',
+    category: 'Artificial Intelligence',
     title: 'The Practical AI Evaluation Toolkit',
-    description: 'Run a small, reproducible evaluation of AI-generated retail sales analysis and see how a second review changes the answers.',
+    description: 'A free, reproducible experiment for evaluating AI-generated business analysis using a synthetic retail sales dataset, standardized prompts, an editable evaluation workbook and reference answers.',
     format: 'ZIP · CSV, Excel & text',
     date: 'December 2026',
     includes: [
@@ -27,6 +29,7 @@ export const resources: Resource[] = [
       'Editable Excel scorecard and worked results',
       'Reference answers, scoring guide and experiment limitations',
     ],
+    attribution: 'Independent experiment by Tobi Oladimeji · Data Made Simple',
     kitUid: import.meta.env.VITE_KIT_AI_EVALUATION_UID,
     kitScript: import.meta.env.VITE_KIT_AI_EVALUATION_SCRIPT,
     kitShareUrl: import.meta.env.VITE_KIT_AI_EVALUATION_URL,

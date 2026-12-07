@@ -63,6 +63,7 @@ const Publications = () => {
 
       <div className="newsletter-card">
         <div>
+          <img className="newsletter-cover" src={newsletter.cover} alt="" width="1920" height="1080" loading="lazy" />
           <span className="eyebrow">Newsletter</span>
           <h3>{newsletter.title}</h3>
           <p>{newsletter.description}</p>
