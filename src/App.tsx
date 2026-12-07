@@ -1,5 +1,6 @@
 import './App.css'
 import { About, Contact, Footer, Header, Portfolio, Metrics, ExperienceLogos, Focus, Resume, Recommendations, Publications, CommandPalette } from './components'
+import Resources from './components/Resources'
 import type { Command } from './components/CommandPalette'
 import { profile, projects, publications } from './data/portfolio'
 import { useScrollReveal, useCommandPalette } from './hooks'
@@ -8,6 +9,7 @@ const NAV_COMMANDS: Command[] = [
   { label: 'Work', group: 'Section', href: '#work' },
   { label: 'Experience', group: 'Section', href: '#experience' },
   { label: 'Publications', group: 'Section', href: '#publications' },
+  { label: 'Resources', group: 'Section', href: '#resources' },
   { label: 'Recommendations', group: 'Section', href: '#recommendations' },
   { label: 'About', group: 'Section', href: '#about' },
   { label: 'Contact', group: 'Section', href: '#contact' },
@@ -38,6 +40,7 @@ function App() {
         <Portfolio />
         <Resume />
         <Publications />
+        <Resources />
         <Recommendations />
         <About />
         <Contact />

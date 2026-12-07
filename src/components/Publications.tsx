@@ -69,6 +69,7 @@ const Publications = () => {
           <a className="text-link" href={newsletter.href} target="_blank" rel="noopener noreferrer">
             {newsletter.linkLabel} <IconArrowUpRight />
           </a>
+          <p><a className="text-link" href="#resources">Explore free kits <IconArrowUpRight /></a></p>
         </div>
         <ul>
           {newsletter.editions.map((ed) => (
