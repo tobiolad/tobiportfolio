@@ -1,16 +1,61 @@
 # Data, Made Simple resource library
 
-The portfolio is a single-page React/Vite site. The new resource section is linked as `#resources`. Share an individual kit using `#kit-ai-evaluation-toolkit` (the card opens automatically). Future kits are entries in `src/data/resources.ts`; the UI shows the first three and expands to the full gallery.
+The portfolio is a single-page React/Vite site. The resource section is `#resources`. The first three resources display initially; View all reveals the remainder. Direct hashes such as `#kit-ai-evaluation-toolkit` reveal the associated card even when it is outside the initial three. No new dependencies or private API keys are required.
 
-## Connect the first Kit form
+## First resource: Kit setup (pending account access and archive verification)
 
-1. In Kit, create an **inline Form** (not a landing page) for this resource. Configure the confirmation email and upload the approved toolkit ZIP as its incentive download. Verify whether ZIP is accepted; if not, use a verified hosted file URL after confirmation.
-2. Copy the form's JavaScript embed code from Embed and the direct Share URL. Configure these public Vite environment variables in the deployment environment (or a local .env.local):
-   - VITE_KIT_AI_EVALUATION_UID = the embed script data-uid
-   - VITE_KIT_AI_EVALUATION_SCRIPT = the embed script src URL
-   - VITE_KIT_AI_EVALUATION_URL = the form's direct Share URL
-3. Rebuild/deploy the site. Open the kit card, check light/dark mode and mobile layout, and test with a real opted-in test address: form submission, confirmation, delivery, and unsubscribe.
-4. Clearly distinguish resource delivery from optional marketing/newsletter consent. Configure consent and tags in Kit and test that declining newsletter consent prevents newsletter sends. Do not treat an incentive confirmation as automatic marketing permission. Provide an appropriate privacy notice and sender information in the form.
-5. Use the individual kit link in LinkedIn and the newsletter once delivery is tested. Use tagged campaign links if analytics are enabled. Do not include email addresses in URL parameters.
+Use the free Kit plan. Do not start a paid trial or enable paid services. Creator: Tobi Oladimeji; newsletter: Data, Made Simple; positioning: Data. AI. Product.; site: https://tobioladimeji.com. Description: Practical insights, independent experiments and useful resources across data, artificial intelligence, software and product development. Verify sender identity and mailing/contact details with the account owner; never invent them.
 
-Do not put API keys in VITE_* variables. They are exposed to visitors. Until configuration exists the site displays an honest setup message and links to the existing LinkedIn newsletter; it does not collect addresses or simulate delivery. Kit is loaded only when a resource is expanded. New kits can use their own form configuration and incentive file.
+1. Create a dedicated **inline form** named Practical AI Evaluation Toolkit, not a landing page. Headline: Get the free AI Evaluation Toolkit. Description: Evaluate how AI tools handle business data, incomplete information, analytical errors and recommendations. Require email only. Button: Get the free toolkit. Success message: Check your inbox for the confirmation and download email. Do not claim delivery before confirmation.
+2. Under Confirmation/Incentive settings, enable the confirmation email, disable automatic confirmation, and set the subject to Your AI Evaluation Toolkit. Use the copy below. Choose Download and upload the exact approved Data_Made_Simple_AI_Evaluation_Toolkit.zip after checking archive integrity and contents. Publish the form and confirm the file persists. If ZIP is rejected, use Kit's confirmed redirect to an approved HTTPS file host; check access in a signed-out browser and note that a shared URL is not access control. Do not commit the archive to a public repo as a shortcut.
+3. Add an optional, unchecked newsletter consent checkbox mapped to the tag `Newsletter: Data, Made Simple`. The resource request must work without checking it. Example: "Yes, I would also like to receive Data, Made Simple emails from Tobi Oladimeji. I can unsubscribe at any time." Provide the verified sender contact/mailing information and privacy notice before enabling marketing. If the checkbox is unavailable or not reliably recorded, use a separate newsletter signup form on the website instead. Never use a resource confirmation as newsletter consent.
+4. Use the form membership as the resource cohort (or tag `Resource: AI Evaluation Toolkit` with the available free automation if appropriate). Use form membership for website acquisition where accurate, and Kit attribution for LinkedIn/newsletter traffic. Send newsletter broadcasts only to an eligible confirmed, explicitly consenting, non-unsubscribed segment. Do not send to all subscribers, enroll resource-only subscribers in sequences, or enable unrelated recommendation flows without review. Preserve evidence of consent (form version, date, and source); honor withdrawals.
+5. Copy the official JavaScript embed's `data-uid`, `src`, and direct Share URL into Vercel Preview environment variables for this project, scoped to the feature branch when possible. Use the exact values, not API credentials:
+   - `VITE_KIT_AI_EVALUATION_UID`
+   - `VITE_KIT_AI_EVALUATION_SCRIPT`
+   - `VITE_KIT_AI_EVALUATION_URL`
+6. Rebuild the preview. The embed requires all three public values and mounts only on expansion. A hosted fallback remains visible whenever a valid HTTPS share URL exists. Missing config displays a truthful setup message; failed or non-rendering embeds show a status after a timeout. No custom email collection or fabricated success is used. After approved testing, configure Production variables and deploy only with explicit approval.
+
+### Confirmation email
+
+Subject: Your AI Evaluation Toolkit
+
+Hi,
+
+Thanks for your interest in the Practical AI Evaluation Toolkit.
+
+The resource includes the synthetic sales dataset, evaluation prompts, reference answers and an editable Excel scorecard.
+
+You can use it to run the same experiment with your preferred AI tools or adapt the framework to your own analytical workflows.
+
+Download your toolkit below.
+
+I hope you find it useful.
+
+Tobi Oladimeji
+Data. AI. Product.
+
+Button: Download the toolkit
+
+## Publishing another resource
+
+Add one entry in `src/data/resources.ts` with a unique URL-safe slug, title, category, description, publication date, format, included materials, optional preview (image path and meaningful alt text), optional attribution, and a dedicated Kit form configuration. Create a separate Kit form and incentive per resource; reuse the same optional newsletter consent tag. Only list real, reviewed resources. The gallery is data-driven: no component redesign is needed. Because Vite compiles resource data and environment variables into the bundle, a normal rebuild/redeploy is necessary to add entries or change embed configuration; changing the file in an existing Kit form does not require rebuilding the website.
+
+To replace a download, upload the revised archive to the existing Kit incentive, publish, and verify a fresh confirmation download in a signed-out browser. Keep the same resource slug and form where appropriate; record version/date and preserve prior copies privately. Check the behavior for previously confirmed subscribers separately.
+
+## Campaign links and analytics
+
+- LinkedIn: https://tobioladimeji.com/?utm_source=linkedin&utm_medium=social&utm_campaign=ai_evaluation_toolkit#kit-ai-evaluation-toolkit
+- Newsletter: https://tobioladimeji.com/?utm_source=data_made_simple&utm_medium=email&utm_campaign=ai_evaluation_toolkit#kit-ai-evaluation-toolkit
+
+Put query parameters before the fragment. Never put personal data in URLs or analytics events. Keep Kit's subscriber-data-to-thank-you-page option disabled. Use form reports and subscriber attribution (availability varies by plan) to review signups and confirmed subscribers; verify whether embedded and hosted fallback traffic retains UTMs. Website impressions, expansions and form clicks are interaction metrics, not confirmed conversions. A confirmation click is not proof that a file was saved or opened. Do not add an analytics SDK until the existing provider and privacy configuration have been verified; the inspected Vite entry point and package manifest do not contain an analytics SDK.
+
+## Release and troubleshooting checklist
+
+- Run the repository's package install, `npm run build` (TypeScript + Vite), and `npm run lint`; review the diff and preview before approving release.
+- Test desktop/mobile, light/dark themes, keyboard focus/expansion, navigation, direct links including an item after the first three, and blocked/slow third-party scripts.
+- Check published form, UID, script HTTPS URL, direct form URL, inline format and Vercel environment scope. If the form doesn't render, try the hosted fallback; inspect browser console/network for blocked requests and test with content blockers disabled. Verify form styling in both themes.
+- With owner-approved test addresses, submit with consent unchecked and checked, verify confirmation, download and archive integrity, verify no newsletter enrollment for resource-only recipients, test repeated requests and unsubscribe. Confirm that no live marketing emails are sent during testing. Test a separate existing confirmed subscriber where appropriate.
+- Check for no secrets/private files and no unrelated changes. Review Kit recommendation settings, consent records and sender identification. Verify production after explicit approval, and revert the follow-up change if necessary.
+
+References: https://help.kit.com/en/articles/2502655-the-confirmation-email ; https://help.kit.com/en/articles/3317488-adding-tag-dropdowns-checkboxes-to-kit-forms ; https://help.kit.com/en/articles/9904027-subscriber-attribution-how-subscribers-first-found-you ; https://crtc.gc.ca/eng/com500/faq500.htm .
