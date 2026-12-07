@@ -61,9 +61,9 @@ const KitForm = ({ resource }: { resource: Resource }) => {
     <div className="resource-delivery">
       {configured && <div ref={hostRef} className="resource-form" />}
       {configured && loadState === 'loading' && <p role="status">Loading the download form…</p>}
-      {configured && loadState === 'failed' && <p role="status">The embedded form could not load. Open the download form separately below.</p>}
-      {shareUrl && <a className="text-link" href={shareUrl} target="_blank" rel="noopener noreferrer">
-        {configured ? 'Open the download form separately' : 'Get the free toolkit'} <IconArrowUpRight />
+      {configured && loadState === 'failed' && <p role="status">The form couldn’t load here. You can still request the toolkit.</p>}
+      {shareUrl && (!configured || loadState === 'failed') && <a className="text-link" href={shareUrl} target="_blank" rel="noopener noreferrer">
+        Open the toolkit request form <IconArrowUpRight />
       </a>}
       {!shareUrl && <p>Download delivery is being set up. No email is collected here yet.</p>}
       {shareUrl && <p>Request the toolkit by email. Joining the newsletter is a separate, optional choice.</p>}
