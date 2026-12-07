@@ -19,7 +19,6 @@ const KitForm = ({ resource }: { resource: Resource }) => {
   const scriptUrl = httpsUrl(resource.kitScript);
   const shareUrl = httpsUrl(resource.kitShareUrl);
   const uid = resource.kitUid?.trim();
-  const newsletterUrl = httpsUrl(import.meta.env.VITE_KIT_NEWSLETTER_URL);
   // Require a hosted fallback before enabling the embed.
   const configured = Boolean(uid && scriptUrl && shareUrl);
   const [loadState, setLoadState] = useState<'loading' | 'ready' | 'failed'>('loading');
@@ -67,7 +66,7 @@ const KitForm = ({ resource }: { resource: Resource }) => {
       </a>}
       {!shareUrl && <p>Download delivery is being set up. No email is collected here yet.</p>}
       {shareUrl && <p>Request the toolkit by email. Joining the newsletter is a separate, optional choice.</p>}
-      <p><a className="text-link" href={newsletterUrl ?? newsletter.href} target="_blank" rel="noopener noreferrer">{newsletterUrl ? `Subscribe to ${newsletter.title} (optional)` : `Explore ${newsletter.title} on LinkedIn`} <IconArrowUpRight /></a></p>
+      <p><a className="text-link" href={newsletter.href} target="_blank" rel="noopener noreferrer">Subscribe to {newsletter.title} on LinkedIn <IconArrowUpRight /></a></p>
     </div>
   );
 };
