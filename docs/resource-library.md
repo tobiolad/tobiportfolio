@@ -2,19 +2,27 @@
 
 The portfolio is a single-page React/Vite site. The resource section is `#resources`. The first three resources display initially; View all reveals the remainder. Direct hashes such as `#kit-ai-evaluation-toolkit` reveal the associated card even when it is outside the initial three. No new dependencies or private API keys are required.
 
-## First resource: Kit setup (pending account access and archive verification)
+## Current verification status
 
-Use the free Kit plan. Do not start a paid trial or enable paid services. Creator: Tobi Oladimeji; newsletter: Data, Made Simple; positioning: Data. AI. Product.; site: https://tobioladimeji.com. Description: Practical insights, independent experiments and useful resources across data, artificial intelligence, software and product development. Verify sender identity and mailing/contact details with the account owner; never invent them.
+- The ZIP extracted and passed `unzip -t`. The CSV, Excel workbook, prompts, and reference answers were opened and reviewed. No private or unrelated files were found.
+- The public production deep link opens the toolkit card and supports keyboard expansion and theme switching. The production site still has no production Kit variables.
+- Kit forms are published and the resource ZIP is present in the incentive settings. A live test subscriber, confirmation delivery, download checksum comparison, newsletter opt-in, and unsubscribe test are still pending owner-approved test addresses.
+- The Preview environment values are configured on Vercel. A fresh Preview build using those values is required before claiming the embedded form works. Do not merge, set Production variables, or deploy to production without owner approval.
 
-1. Create a dedicated **inline form** named Practical AI Evaluation Toolkit, not a landing page. Headline: Get the free AI Evaluation Toolkit. Description: Evaluate how AI tools handle business data, incomplete information, analytical errors and recommendations. Require email only. Button: Get the free toolkit. Success message: Check your inbox for the confirmation and download email. Do not claim delivery before confirmation.
-2. Under Confirmation/Incentive settings, enable the confirmation email, disable automatic confirmation, and set the subject to Your AI Evaluation Toolkit. Use the copy below. Choose Download and upload the exact approved Data_Made_Simple_AI_Evaluation_Toolkit.zip after checking archive integrity and contents. Publish the form and confirm the file persists. If ZIP is rejected, use Kit's confirmed redirect to an approved HTTPS file host; check access in a signed-out browser and note that a shared URL is not access control. Do not commit the archive to a public repo as a shortcut.
-3. Create a separate newsletter opt-in form (Newsletter: Data, Made Simple), with affirmative consent for ongoing emails, verified sender contact/mailing information, privacy notice and withdrawal information. Do not use resource confirmation as newsletter consent. Keep the resource email request independent and use the newsletter form's official share URL in VITE_KIT_NEWSLETTER_URL.
+## First resource: Practical AI Evaluation Toolkit
+
+Kit account setup is complete for the published forms. The account currently shows a 14-day trial banner. No paid plan, paid automation, broadcast, recommendation flow, or production Vercel variable was enabled. Creator: Tobi Oladimeji; newsletter: Data, Made Simple; positioning: Data. AI. Product.; site: https://tobioladimeji.com. The verified sender shown in Kit is `tobi@datafellowsai.com`. Kit displays its configured mailing address in confirmation-email footers. Review that address before sending commercial broadcasts.
+
+1. Published inline form `Resource: AI Evaluation Toolkit` (Kit form ID `10295378`). Headline: Get the free AI Evaluation Toolkit. Description: Evaluate how AI tools handle business data, incomplete information, analytical errors and recommendations. Email only. Button: Get the free toolkit. Success message: Check your inbox for your confirmation and toolkit download email.
+2. The form uses double opt-in, Kit's native Download incentive, and the exact approved `Data_Made_Simple_AI_Evaluation_Toolkit.zip`. The confirmation subject is `Your AI Evaluation Toolkit`, and the email includes Kit's confirmation button followed by the native download flow. The archive SHA-256 is `d84b38c8168d5bf5a87da872d132a8a4d4a7b6b350e978f04983068c0c224965`.
+3. Published separate newsletter opt-in form `Newsletter: Data, Made Simple` (Kit form ID `10295389`). It uses double opt-in and consent wording that identifies the ongoing newsletter purpose. Resource confirmation does not subscribe someone to the newsletter.
 4. Use confirmed form membership as the resource cohort. Kit's current free plan supports segmentation but not paid automation rules or sequences. Use a separate segment for confirmed newsletter-form members; tags may be manually applied where appropriate. Use form membership for website acquisition where accurate, and Kit attribution for LinkedIn/newsletter traffic. Send newsletter broadcasts only to an eligible confirmed, explicitly consenting, non-unsubscribed segment. Do not send to all subscribers, enroll resource-only subscribers in sequences, or enable unrelated recommendation flows without review. Preserve evidence of consent (form version, date, and source); honor withdrawals.
-5. Copy the official JavaScript embed's `data-uid`, `src`, and direct Share URL into Vercel Preview environment variables for this project, scoped to the feature branch when possible. Use the exact values, not API credentials:
-   - `VITE_KIT_AI_EVALUATION_UID`
-   - `VITE_KIT_AI_EVALUATION_SCRIPT`
-   - `VITE_KIT_AI_EVALUATION_URL`
-6. Rebuild the preview. The embed requires all three public values and mounts only on expansion. A hosted fallback remains visible whenever a valid HTTPS share URL exists. Missing config displays a truthful setup message; failed or non-rendering embeds show a status after a timeout. No custom email collection or fabricated success is used. The form stays mounted after its first opening to avoid repeat embed initialization on close/reopen. After approved testing, configure Production variables and deploy only with explicit approval.
+5. The exact public values are configured in Vercel Preview for `feature/resource-library` only:
+   - `VITE_KIT_AI_EVALUATION_UID=66c2f5fa9c`
+   - `VITE_KIT_AI_EVALUATION_SCRIPT=https://data-made-simple.kit.com/66c2f5fa9c/index.js`
+   - `VITE_KIT_AI_EVALUATION_URL=https://data-made-simple.kit.com/66c2f5fa9c`
+   - `VITE_KIT_NEWSLETTER_URL=https://data-made-simple.kit.com/65568a6f3b`
+6. The embed requires the first three values and mounts only on expansion. A hosted fallback remains visible whenever the form URL is valid. Missing config displays a truthful setup message; failed or non-rendering embeds show a status after a timeout. The form stays mounted after its first opening to avoid repeat embed initialization on close/reopen. Production variables remain unset pending approval.
 
 ### Confirmation email
 
@@ -28,14 +36,16 @@ The resource includes the synthetic sales dataset, evaluation prompts, reference
 
 You can use it to run the same experiment with your preferred AI tools or adapt the framework to your own analytical workflows.
 
-Download your toolkit below.
+Confirm your subscription below. Kit then presents the native download configured for the form.
 
 I hope you find it useful.
 
 Tobi Oladimeji
 Data. AI. Product.
 
-Button: Download the toolkit
+Button: Confirm your subscription
+
+The separate newsletter confirmation subject is `Confirm your Data, Made Simple subscription`. Its form URL is `https://data-made-simple.kit.com/65568a6f3b` and its JavaScript UID is `65568a6f3b`.
 
 ## Publishing another resource
 
