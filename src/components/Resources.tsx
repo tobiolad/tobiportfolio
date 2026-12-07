@@ -19,6 +19,7 @@ const KitForm = ({ resource }: { resource: Resource }) => {
   const scriptUrl = httpsUrl(resource.kitScript);
   const shareUrl = httpsUrl(resource.kitShareUrl);
   const uid = resource.kitUid?.trim();
+  const newsletterUrl = httpsUrl(import.meta.env.VITE_KIT_NEWSLETTER_URL);
   // Require a hosted fallback before enabling the embed.
   const configured = Boolean(uid && scriptUrl && shareUrl);
   const [loadState, setLoadState] = useState<'loading' | 'ready' | 'failed'>('loading');
@@ -64,7 +65,9 @@ const KitForm = ({ resource }: { resource: Resource }) => {
       {shareUrl && <a className="text-link" href={shareUrl} target="_blank" rel="noopener noreferrer">
         {configured ? 'Open the download form separately' : 'Get the free toolkit'} <IconArrowUpRight />
       </a>}
-      {!configured && !shareUrl && <p>Download delivery is being set up. In the meantime, explore <a className="text-link" href={newsletter.href} target="_blank" rel="noopener noreferrer">Data, Made Simple <IconArrowUpRight /></a>.</p>}
+      {!shareUrl && <p>Download delivery is being set up. No email is collected here yet.</p>}
+      {shareUrl && <p>Request the toolkit by email. Joining the newsletter is a separate, optional choice.</p>}
+      <p><a className="text-link" href={newsletterUrl ?? newsletter.href} target="_blank" rel="noopener noreferrer">{newsletterUrl ? 'Subscribe to Data, Made Simple (optional)' : 'Explore Data, Made Simple on LinkedIn'} <IconArrowUpRight /></a></p>
     </div>
   );
 };
@@ -73,11 +76,13 @@ const ResourceCard = ({ resource }: { resource: Resource }) => {
   const id = 'kit-' + resource.slug;
   const [expanded, setExpanded] = useState(() => window.location.hash === '#' + id);
   const cardRef = useRef<HTMLElement>(null);
+  const [hasOpened, setHasOpened] = useState(expanded);
   useEffect(() => {
     let frame = 0;
     const openFromLink = () => {
       if (window.location.hash !== '#' + id) return;
       setExpanded(true);
+      setHasOpened(true);
       window.cancelAnimationFrame(frame);
       frame = window.requestAnimationFrame(() => {
         cardRef.current?.scrollIntoView({ block: 'start', behavior: 'auto' });
@@ -102,10 +107,10 @@ const ResourceCard = ({ resource }: { resource: Resource }) => {
       {resource.preview && <img className="resource-preview" src={resource.preview.src} alt={resource.preview.alt} loading="lazy" />}
       <div className="resource-actions">
         <button type="button" className="button primary" aria-expanded={expanded}
-          aria-controls={id + '-details'} onClick={() => setExpanded(v => !v)}>
+          aria-controls={id + '-details'} onClick={() => { setHasOpened(true); setExpanded(v => !v); }}>
           {expanded ? 'Close toolkit' : 'Explore toolkit'} <span aria-hidden="true">{expanded ? '−' : '+'}</span>
         </button>
-        <a className="text-link" href={'#' + id} aria-label={'Direct link to ' + resource.title} onClick={() => setExpanded(true)}>Direct link <IconArrowUpRight /></a>
+        <a className="text-link" href={'#' + id} aria-label={'Direct link to ' + resource.title} onClick={() => { setHasOpened(true); setExpanded(true); }}>Direct link <IconArrowUpRight /></a>
       </div>
       <div id={id + '-details'} hidden={!expanded}>
         <div className="resource-details">
@@ -113,7 +118,7 @@ const ResourceCard = ({ resource }: { resource: Resource }) => {
           <ul>{resource.includes.map(item => <li key={item}>{item}</li>)}</ul>
           <p className="resource-format">Published {resource.date} · Free resource</p>
           {resource.attribution && <p className="resource-format">{resource.attribution}</p>}
-          {expanded && <KitForm resource={resource} />}
+          {hasOpened && <KitForm resource={resource} />}
         </div>
       </div>
     </article>
