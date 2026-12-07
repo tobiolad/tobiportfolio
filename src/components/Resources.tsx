@@ -19,29 +19,52 @@ const KitForm = ({ resource }: { resource: Resource }) => {
   const scriptUrl = httpsUrl(resource.kitScript);
   const shareUrl = httpsUrl(resource.kitShareUrl);
   const uid = resource.kitUid?.trim();
-  const configured = Boolean(uid && scriptUrl);
-  const [failed, setFailed] = useState(false);
+  // Require a hosted fallback before enabling the embed.
+  const configured = Boolean(uid && scriptUrl && shareUrl);
+  const [loadState, setLoadState] = useState<'loading' | 'ready' | 'failed'>('loading');
 
   useEffect(() => {
     const host = hostRef.current;
-    if (!host || !uid || !scriptUrl) return;
+    if (!host || !configured || !uid || !scriptUrl) return;
+    let active = true;
     const script = document.createElement('script');
+    const deadline = window.setTimeout(() => {
+      if (active && !host.querySelector('form, iframe')) setLoadState('failed');
+    }, 12000);
+    const observer = new MutationObserver(() => {
+      if (active && host.querySelector('form, iframe')) {
+        setLoadState('ready');
+        window.clearTimeout(deadline);
+      }
+    });
+    observer.observe(host, { childList: true, subtree: true });
     script.async = true;
     script.dataset.uid = uid;
     script.src = scriptUrl;
-    script.onerror = () => setFailed(true);
-    host.appendChild(script);
-    return () => { host.replaceChildren(); };
-  }, [uid, scriptUrl]);
+    script.onerror = () => {
+      if (active) setLoadState('failed');
+    };
+    // Defer insertion to avoid the extra setup/cleanup in React StrictMode.
+    const start = window.setTimeout(() => host.appendChild(script), 0);
+    return () => {
+      active = false;
+      observer.disconnect();
+      window.clearTimeout(start);
+      window.clearTimeout(deadline);
+      script.onerror = null;
+      host.replaceChildren();
+    };
+  }, [configured, uid, scriptUrl]);
 
   return (
     <div className="resource-delivery">
       {configured && <div ref={hostRef} className="resource-form" />}
-      {failed && <p role="status">The form could not load. Use the direct form link if available.</p>}
+      {configured && loadState === 'loading' && <p role="status">Loading the download form…</p>}
+      {configured && loadState === 'failed' && <p role="status">The embedded form could not load. Open the download form separately below.</p>}
       {shareUrl && <a className="text-link" href={shareUrl} target="_blank" rel="noopener noreferrer">
         {configured ? 'Open the download form separately' : 'Get the free toolkit'} <IconArrowUpRight />
       </a>}
-      {!configured && !shareUrl && <p>Download delivery is being set up. In the meantime, explore <a className="text-link" href={newsletter.href} target="_blank" rel="noopener noreferrer">Data Made Simple <IconArrowUpRight /></a>.</p>}
+      {!configured && !shareUrl && <p>Download delivery is being set up. In the meantime, explore <a className="text-link" href={newsletter.href} target="_blank" rel="noopener noreferrer">Data, Made Simple <IconArrowUpRight /></a>.</p>}
     </div>
   );
 };
@@ -51,14 +74,21 @@ const ResourceCard = ({ resource }: { resource: Resource }) => {
   const [expanded, setExpanded] = useState(() => window.location.hash === '#' + id);
   const cardRef = useRef<HTMLElement>(null);
   useEffect(() => {
+    let frame = 0;
     const openFromLink = () => {
       if (window.location.hash !== '#' + id) return;
       setExpanded(true);
-      cardRef.current?.scrollIntoView({ block: 'start', behavior: 'auto' });
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(() => {
+        cardRef.current?.scrollIntoView({ block: 'start', behavior: 'auto' });
+      });
     };
     openFromLink();
     window.addEventListener('hashchange', openFromLink);
-    return () => window.removeEventListener('hashchange', openFromLink);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener('hashchange', openFromLink);
+    };
   }, [id]);
 
   return (
@@ -69,18 +99,20 @@ const ResourceCard = ({ resource }: { resource: Resource }) => {
       </div>
       <h3>{resource.title}</h3>
       <p>{resource.description}</p>
+      {resource.preview && <img className="resource-preview" src={resource.preview.src} alt={resource.preview.alt} loading="lazy" />}
       <div className="resource-actions">
         <button type="button" className="button primary" aria-expanded={expanded}
           aria-controls={id + '-details'} onClick={() => setExpanded(v => !v)}>
           {expanded ? 'Close toolkit' : 'Explore toolkit'} <span aria-hidden="true">{expanded ? '−' : '+'}</span>
         </button>
-        <a className="text-link" href={'#' + id} onClick={() => setExpanded(true)}>Direct link <IconArrowUpRight /></a>
+        <a className="text-link" href={'#' + id} aria-label={'Direct link to ' + resource.title} onClick={() => setExpanded(true)}>Direct link <IconArrowUpRight /></a>
       </div>
       <div id={id + '-details'} hidden={!expanded}>
         <div className="resource-details">
           <span className="eyebrow">Inside the toolkit</span>
           <ul>{resource.includes.map(item => <li key={item}>{item}</li>)}</ul>
           <p className="resource-format">Published {resource.date} · Free resource</p>
+          {resource.attribution && <p className="resource-format">{resource.attribution}</p>}
           {expanded && <KitForm resource={resource} />}
         </div>
       </div>
@@ -89,7 +121,9 @@ const ResourceCard = ({ resource }: { resource: Resource }) => {
 };
 
 const Resources = () => {
-  const [showAll, setShowAll] = useState(false);
+  const [showAll, setShowAll] = useState(() =>
+    resources.slice(3).some(r => window.location.hash === '#kit-' + r.slug)
+  );
   const visible = showAll ? resources : resources.slice(0, 3);
 
   useEffect(() => {
@@ -108,11 +142,11 @@ const Resources = () => {
         <h2 id="resources-title">Practical kits for data, AI and product.</h2>
         <p>Free templates, experiments and tools from my independent work. Use them, adapt them, and build on them.</p>
       </header>
-      <div className="resource-grid">
+      <div className="resource-grid" id="resource-grid">
         {visible.map(resource => <ResourceCard key={resource.slug} resource={resource} />)}
       </div>
       {resources.length > 3 && <button type="button" className="button resource-show-all"
-        aria-expanded={showAll} onClick={() => setShowAll(v => !v)}>
+        aria-expanded={showAll} aria-controls="resource-grid" onClick={() => setShowAll(v => !v)}>
         {showAll ? 'Show fewer resources' : 'View all resources (' + resources.length + ')'}
       </button>}
     </section>
