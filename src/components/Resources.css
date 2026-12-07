@@ -48,6 +48,11 @@
 .resource-delivery .resource-form a[href^="https://www.linkedin.com/newsletters/"] {
   color: #000;
   font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+.resource-delivery .resource-form p:has(a[href^="https://www.linkedin.com/newsletters/"]) {
+  margin-block: 12px;
 }
 .resource-form { max-width: 100%; }
 .resource-form:empty { display: none; }
