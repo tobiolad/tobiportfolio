@@ -1,0 +1,39 @@
+/* Compact, theme-aware toolkit gallery. Uses the site's existing tokens. */
+.resource-section, .resource-card { scroll-margin-top: 100px; }
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 14px;
+}
+.resource-card {
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--card) 82%, transparent);
+  min-width: 0;
+  align-self: start;
+}
+.resource-meta, .resource-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.resource-meta { justify-content: space-between; }
+.resource-format { color: var(--muted); font: 11px var(--mono); }
+.resource-card h3 { font-size: 21px; letter-spacing: -0.02em; margin: 14px 0 8px; }
+.resource-card p { color: var(--muted); font-size: 14px; }
+.resource-actions { margin-top: 18px; }
+.resource-details {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.resource-details ul { list-style: disc; padding-left: 20px; margin: 12px 0; }
+.resource-details li { font-size: 13px; color: var(--text); margin: 4px 0; }
+.resource-details .resource-format { font: 11px var(--mono); }
+.resource-delivery { margin-top: 18px; }
+.resource-delivery a { color: var(--accent); }
+.resource-form { max-width: 100%; }
+.resource-form:empty { display: none; }
+.resource-show-all { margin-top: 14px; }

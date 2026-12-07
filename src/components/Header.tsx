@@ -9,6 +9,7 @@ const NAV_ITEMS = [
    { href: '#work', label: 'Work' },
    { href: '#experience', label: 'Experience' },
    { href: '#publications', label: 'Publications' },
+   { href: '#resources', label: 'Resources' },
    { href: '#about', label: 'About' },
    { href: '#contact', label: 'Contact' },
 ];
@@ -62,6 +63,9 @@ const Header = ({ onOpenPalette }: { onOpenPalette: () => void }) => {
                   </a>
                   <a className="button" href="#experience" onClick={handleNav('#experience')}>
                      View Experience <IconArrowUpRight />
+                  </a>
+                  <a className="button" href="#resources" onClick={handleNav('#resources')}>
+                     Free Resources <IconArrowUpRight />
                   </a>
                   <a className="button" href="#contact" onClick={handleNav('#contact')}>
                      Contact Me <IconArrowUpRight />
