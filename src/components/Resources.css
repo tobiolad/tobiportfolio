@@ -37,3 +37,6 @@
 .resource-form { max-width: 100%; }
 .resource-form:empty { display: none; }
 .resource-show-all { margin-top: 14px; }
+
+.resource-preview { display: block; width: 100%; height: auto; border-radius: 10px; margin-top: 14px; }
+.resource-form { min-width: 0; overflow-wrap: anywhere; }
