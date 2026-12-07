@@ -1,16 +1,5 @@
 /* Compact, theme-aware toolkit gallery. Uses the site's existing tokens. */
 .resource-section, .resource-card { scroll-margin-top: 100px; }
-.resource-header {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 24px clamp(24px, 5vw, 64px);
-  margin-bottom: 32px;
-}
-.resource-header .section-head { margin-bottom: 0; }
-@media (max-width: 680px) {
-  .resource-header { grid-template-columns: 1fr; }
-}
 .resource-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));

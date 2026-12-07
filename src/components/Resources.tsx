@@ -140,13 +140,10 @@ const Resources = () => {
 
   return (
     <section id="resources" className="section shell resource-section" aria-labelledby="resources-title">
-      <header className="resource-header">
-        <div className="section-head">
-          <p className="eyebrow">Free resources</p>
-          <h2 id="resources-title">{newsletter.title}</h2>
-          <p>Practical kits, experiments and templates for working with data, AI and product.</p>
-        </div>
-        <img className="newsletter-cover" src={newsletter.cover} alt="" width="1920" height="1080" loading="lazy" />
+      <header className="section-head">
+        <p className="eyebrow">Free resources</p>
+        <h2 id="resources-title">{newsletter.title}</h2>
+        <p>Practical kits, experiments and templates for working with data, AI and product.</p>
       </header>
       <div className="resource-grid" id="resource-grid">
         {visible.map(resource => <ResourceCard key={resource.slug} resource={resource} />)}
