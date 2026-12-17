@@ -65,6 +65,7 @@ export interface ProjectCaseStudy {
 }
 
 export interface Project {
+  collection: string;
   title: string;
   category: ProjectCategory;
   blurb: string;
@@ -288,6 +289,7 @@ export const founderPrograms: FounderPrograms = {
 
 export const projects: Project[] = [
   {
+    collection: 'Independent',
     title: 'Product Analytics & Experimentation Lab',
     category: 'Product Analytics & Experimentation',
     blurb: 'An independently developed portfolio project using synthetic data: a deterministic SaaS data generator, a DuckDB metrics layer, an A/B experimentation engine with proper statistical testing, a FastAPI analytics API, and a React dashboard covering activation, funnels, retention, and experiment results.',
@@ -304,6 +306,7 @@ export const projects: Project[] = [
     },
   },
   {
+    collection: 'Independent',
     title: 'Ontario Infrastructure Decision Intelligence',
     category: 'Data Engineering',
     blurb: 'Full-stack rebuild of a public infrastructure analysis into a decision-intelligence platform: a Python ingestion pipeline with automated data-quality checks, a PostgreSQL dimensional model, a FastAPI analytics layer, and a React dashboard covering budgets, project status, and an interactive map.',
@@ -320,6 +323,7 @@ export const projects: Project[] = [
     },
   },
   {
+    collection: 'Employer work',
     title: 'PwC — Enterprise Data Transformation',
     category: 'Enterprise Transformation',
     blurb: 'Supported a Dynamics AX to Dynamics 365 F&O enterprise data migration, leading mapping sessions and building Python validation scripts.',
@@ -333,6 +337,7 @@ export const projects: Project[] = [
     },
   },
   {
+    collection: 'Employer work',
     title: 'ESGTree — Applied AI & Document Extraction',
     category: 'AI & Intelligent Automation',
     blurb: 'Developed LLM-based document extraction that reduced manual data input by approximately 30%, alongside Power BI reporting and SQL/Python workflows.',
@@ -346,6 +351,7 @@ export const projects: Project[] = [
     },
   },
   {
+    collection: 'Employer work',
     title: 'Granted Source Agent',
     category: 'AI & Intelligent Automation',
     blurb: 'AI agent built for Granted that discovers, filters, analyzes, and exports non-dilutive funding opportunities across Canada and the US, using Gemini with Google Search grounding.',
@@ -353,6 +359,7 @@ export const projects: Project[] = [
     tags: ['AI Agents', 'Gemini API', 'Funding'],
   },
   {
+    collection: 'Past ventures',
     title: 'Inscend',
     category: 'Software & Product Development',
     blurb: 'A past venture (Nov 2025 – Nov 2026): an AI-powered, Shopify-connected B2B commerce product for ecommerce merchants. Led product discovery and engineering coordination, engaged 50+ founders, built a 3,000+ merchant-focused audience through a newsletter and articles shared with 19,000+ followers and helped establish a SHOPLINE development and referral agreement intended to support access to more than 600,000 merchants. Finalist at SAAS NORTH AI PitchFest and OBSIDI BFUTR 2026.',
@@ -368,6 +375,7 @@ export const projects: Project[] = [
     },
   },
   {
+    collection: 'Dashboards and analysis',
     title: 'Monitoring & Evaluation Dashboard',
     category: 'Data Analytics & Business Intelligence',
     blurb: 'Power BI reporting for field operations, geographic activity, visit status, pending work, and monitoring performance.',
@@ -376,6 +384,7 @@ export const projects: Project[] = [
     tags: ['Power BI', 'DAX', 'Operations'],
   },
   {
+    collection: 'Community projects',
     title: 'Data Fellows',
     category: 'Software & Product Development',
     blurb: 'A global, community-led technology initiative connecting 1,600+ professionals across 33+ countries through practical learning, mentorship, product development and technical collaboration across software, data and AI.',
@@ -391,6 +400,7 @@ export const projects: Project[] = [
     },
   },
   {
+    collection: 'Past ventures',
     title: 'Inscend Source Agent',
     category: 'AI & Intelligent Automation',
     blurb: 'AI-assisted discovery agent built for Inscend. Uses Gemini with Google Search grounding to find and score indie beauty and skincare brands and founders across Canada and Nigeria, surfacing signal strength, fit, and outreach angles.',
@@ -398,6 +408,7 @@ export const projects: Project[] = [
     tags: ['AI Agents', 'Gemini API', 'React'],
   },
   {
+    collection: 'Dashboards and analysis',
     title: 'AgroWallet Dashboard',
     category: 'Data Analytics & Business Intelligence',
     blurb: 'Operational reporting across farmer profiles, financial activity, loans, disbursements, repayments, agents, and farm characteristics.',
@@ -406,6 +417,7 @@ export const projects: Project[] = [
     tags: ['Power BI', 'Financial Data', 'Analytics'],
   },
   {
+    collection: 'Community projects',
     title: 'BizPilot AI',
     category: 'Software & Product Development',
     blurb: 'An early experiment built through Data Fellows, started in 2025. It initially explored a marketplace connecting businesses with data professionals, then shifted toward AI-powered decision intelligence for small businesses. That work later informed Inscend.',
@@ -413,6 +425,7 @@ export const projects: Project[] = [
     tags: ['AI', 'Decision Intelligence', 'Data Fellows'],
   },
   {
+    collection: 'Dashboards and analysis',
     title: 'Tire Price Analysis',
     category: 'Data Analytics & Business Intelligence',
     blurb: 'Analysis of 4,350 tire records combining Python EDA and Excel analysis to understand pricing and customer preferences.',
@@ -421,6 +434,7 @@ export const projects: Project[] = [
     tags: ['Python', 'EDA', 'Excel'],
   },
   {
+    collection: 'Dashboards and analysis',
     title: 'Economic Freedom Analysis',
     category: 'Data Analytics & Business Intelligence',
     blurb: 'Python analysis of the Fraser Institute’s Economic Freedom dataset, examining Canada’s standing on legal system, sound money, and trade openness to make an evidence-based case for it as a stable, high-opportunity market.',
@@ -429,6 +443,7 @@ export const projects: Project[] = [
     tags: ['Python', 'Pandas', 'EDA'],
   },
   {
+    collection: 'Dashboards and analysis',
     title: 'Real-Time Seismic Monitoring',
     category: 'Data Engineering',
     blurb: 'Public-data ingestion and geospatial analysis using USGS earthquake data for automated seismic monitoring and reporting.',
@@ -437,6 +452,7 @@ export const projects: Project[] = [
     tags: ['ArcGIS', 'Public APIs', 'Geospatial'],
   },
   {
+    collection: 'Dashboards and analysis',
     title: 'COVID-19 Pandemic Dashboard',
     category: 'Data Analytics & Business Intelligence',
     blurb: 'Power BI dashboard tracking the global COVID-19 pandemic: countries affected, confirmed cases, and deaths.',
@@ -445,6 +461,7 @@ export const projects: Project[] = [
     tags: ['Power BI', 'DAX', 'Public Health'],
   },
   {
+    collection: 'Academic work',
     title: 'Fake News Detection',
     category: 'AI & Intelligent Automation',
     blurb: 'Final-year computer science project exploring machine-learning approaches for fake-news detection in Python.',
@@ -452,6 +469,9 @@ export const projects: Project[] = [
     tags: ['Python', 'Machine Learning', 'NLP'],
   },
 ];
+
+export const ontarioProject = projects.find(p => p.title === 'Ontario Infrastructure Decision Intelligence')!;
+export const analyticsLab = projects.find(p => p.title === 'Product Analytics & Experimentation Lab')!;
 
 export const publications: Publication[] = [
   {
@@ -533,10 +553,10 @@ export const newsletter: Newsletter = {
   linkLabel: 'Read on LinkedIn',
   editions: [
     { title: 'Four Months Later, I Am Building Differently', date: 'Jul 22, 2026', href: 'https://www.linkedin.com/pulse/four-months-later-i-am-building-differently-tobi-oladimeji-zuwmc' },
-    { title: 'What Your First 100 Customers Are Quietly Teaching You', date: 'Mar 23, 2026' },
-    { title: 'Most Founders Don’t Have a Data Problem. They Have a Question Problem.', date: 'Mar 16, 2026' },
-    { title: 'Small Businesses Have the Advantage. They Just Don’t Realize It.', date: 'Mar 9, 2026' },
-    { title: 'Why We Optimize for the Wrong Test', date: 'Mar 2, 2026' },
+    { title: 'What Your First 100 Customers Are Quietly Teaching You', date: 'Mar 23, 2026', href: 'https://www.linkedin.com/pulse/what-your-first-100-customers-quietly-teaching-you-tobi-oladimeji-4y29e' },
+    { title: 'Most Founders Don’t Have a Data Problem. They Have a Question Problem.', date: 'Mar 16, 2026', href: 'https://www.linkedin.com/pulse/most-founders-dont-have-data-problem-question-tobi-oladimeji-nz0we' },
+    { title: 'Small Businesses Have the Advantage. They Just Don’t Realize It.', date: 'Mar 9, 2026', href: 'https://www.linkedin.com/pulse/small-businesses-have-advantage-just-dont-realize-tobi-oladimeji-hzvbe' },
+    { title: 'Why We Optimize for the Wrong Test', date: 'Mar 2, 2026', href: 'https://www.linkedin.com/pulse/why-we-optimize-wrong-test-tobi-oladimeji-oi4pe' },
   ],
 };
 

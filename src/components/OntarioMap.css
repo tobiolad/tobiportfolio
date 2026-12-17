@@ -1,0 +1,131 @@
+.atlas {
+  --land: #d0e5d4;
+  --lake: #d7e7ea;
+  --neighbor: #f4f3ec;
+  --boundary: #b9c9c4;
+  --coast: #8aafa0;
+  --complete: #006448;
+  --building: #2367aa;
+  --planning: #c16610;
+  position: relative;
+  isolation: isolate;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+[data-theme='dark'] .atlas {
+  --land: #23453f;
+  --lake: #172f40;
+  --neighbor: #1e2c30;
+  --boundary: #395654;
+  --coast: #55877b;
+  --complete: #6bd0a6;
+  --building: #74b9f5;
+  --planning: #ffb861;
+}
+.geography {
+  width: 100%;
+  overflow: visible;
+  display: block;
+}
+.map-names {
+  font: 500 11px var(--mono);
+  letter-spacing: 2px;
+  fill: var(--muted);
+  text-transform: uppercase;
+}
+.map-names .province-label {
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 5px;
+  fill: var(--text);
+}
+.map-names .water-name {
+  font:
+    italic 15px Georgia,
+    serif;
+  letter-spacing: 0.6px;
+  text-transform: none;
+  opacity: 0.78;
+}
+.cities {
+  font:
+    700 12px Manrope,
+    sans-serif;
+  fill: var(--text);
+  stroke: var(--neighbor);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.map-readout {
+  position: absolute;
+  left: 0;
+  bottom: 8%;
+  background: var(--bg);
+  box-shadow:
+    0 8px 30px #0b383414,
+    0 1px 5px #0b383411;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.map-readout a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+.map-readout strong {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.layers {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 8px;
+  display: flex;
+  gap: 12px;
+  font-weight: 600;
+}
+.layers button {
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  padding: 4px 0;
+  border: none;
+  background: none;
+}
+.layers button[aria-pressed='true'],
+.layers button:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.layers i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--complete);
+}
+.layers button:nth-child(3) i {
+  background: var(--building);
+}
+.layers button:nth-child(4) i {
+  background: var(--planning);
+}
+.attribution {
+  position: absolute;
+  right: 0;
+  bottom: 11px;
+  font: 10px var(--mono);
+  color: var(--muted);
+}

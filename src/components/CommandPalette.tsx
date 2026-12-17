@@ -50,7 +50,7 @@ const CommandPalette = ({ open, onClose, commands }: CommandPaletteProps) => {
     if (href.startsWith('http') || href.startsWith('mailto:')) {
       window.open(href, href.startsWith('mailto:') ? '_self' : '_blank', 'noopener');
     } else {
-      document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+      window.location.hash = href;
     }
   };
 

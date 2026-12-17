@@ -1,7 +1,7 @@
 import { capabilities, education } from '../data/portfolio';
 
 const About = () => (
-  <section id="about" className="section shell" data-reveal>
+  <section id="about" className="section shell">
     <header className="section-head">
       <p className="eyebrow">About</p>
       <h2>A data, AI, and product professional who builds useful systems and works well across teams.</h2>

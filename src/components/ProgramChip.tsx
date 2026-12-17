@@ -6,7 +6,7 @@ const ProgramChip = ({ program }: { program: ProgramLogo }) => {
   const showImg = program.logo && imgOk;
   const className = `job-logo${program.dark && showImg ? ' dark' : ''}`;
   const content = showImg ? (
-    <img src={program.logo} alt={program.name} loading="lazy" onError={() => setImgOk(false)} />
+    <img src={program.logo} alt={program.name} onError={() => setImgOk(false)} />
   ) : (
     <span>{program.name}</span>
   );

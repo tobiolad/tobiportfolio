@@ -16,7 +16,7 @@ const Contact = () => {
    };
 
    return (
-      <section id="contact" className="contact shell" data-reveal>
+      <section id="contact" className="contact shell">
          <p className="eyebrow">Contact</p>
          <h2>Let’s stay connected.</h2>
          <p>I enjoy conversations about data, AI, product development and technology. For Data Fellows community and collaboration inquiries, reach out through <a href="https://datafellowsai.com/" target="_blank" rel="noopener noreferrer">datafellowsai.com</a>.</p>
