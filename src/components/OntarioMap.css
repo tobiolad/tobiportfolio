@@ -14,16 +14,6 @@
   align-items: center;
   min-width: 0;
 }
-[data-theme='dark'] .atlas {
-  --land: #23453f;
-  --lake: #172f40;
-  --neighbor: #1e2c30;
-  --boundary: #395654;
-  --coast: #55877b;
-  --complete: #6bd0a6;
-  --building: #74b9f5;
-  --planning: #ffb861;
-}
 .geography {
   width: 100%;
   overflow: visible;

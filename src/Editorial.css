@@ -1,18 +1,3 @@
-:root[data-theme='light'] {
-  --bg: #fbfcfa;
-  --text: #12252e;
-  --muted: #475962;
-  --accent: #11654f;
-  --card2: #eaf2ee;
-}
-:root[data-theme='dark'] {
-  --bg: #101c24;
-  --text: #f7faf8;
-  --accent: #89dbc1;
-  --card2: #1c3337;
-  --card: #192b31;
-  --muted: #bed0d1;
-}
 body {
   background: var(--bg);
 }
@@ -423,14 +408,8 @@ body {
     font-size: 13px;
   }
   .signature {
-    width: 80%;
+    width: 100%;
     font-size: 19px;
-  }
-  .paper nav .nav-icon-btn {
-    order: -1;
-  }
-  .paper nav .signature {
-    order: -2;
   }
   .paper .section-title a {
     font-size: 13px;
@@ -447,9 +426,6 @@ body {
   .paper nav {
     font-size: 12px;
     gap: 7px;
-  }
-  .signature {
-    width: 76%;
   }
 }
 @media (prefers-reduced-motion: reduce) {

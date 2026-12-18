@@ -1,54 +1,20 @@
 :root {
   font-family: Manrope, system-ui, sans-serif;
-  color-scheme: dark;
-  --bg: #050709;
-  --card: #10151c;
-  --card2: #141a22;
-  --text: #f6f8fa;
-  --muted: #9ca7b5;
-  --faint: #697583;
-  --line: rgba(255, 255, 255, 0.1);
-  --strong: rgba(255, 255, 255, 0.18);
-  --accent: #8ef0c7;
-  --ink: #07110d;
-  --shadow: 0 28px 80px rgba(0, 0, 0, 0.25);
-  --max: 1180px;
-  --mono: 'DM Mono', ui-monospace, monospace;
-  --display: 'Fraunces', 'Times New Roman', serif;
-}
-
-:root[data-theme="light"] {
-  color-scheme: light;
-  --bg: #f7f4ec;
+  color-scheme: only light;
+  --bg: #fbfcfa;
+  --text: #12252e;
+  --muted: #475962;
+  --accent: #11654f;
   --card: #fffefb;
-  --card2: #efebe0;
-  --text: #0e1217;
-  --muted: #606a75;
+  --card2: #eaf2ee;
   --faint: #818890;
   --line: rgba(16, 22, 28, 0.11);
   --strong: rgba(16, 22, 28, 0.19);
-  --accent: #15694b;
   --ink: #fff;
   --shadow: 0 26px 70px rgba(60, 50, 30, 0.1);
-}
-
-/* No-JS fallback: the inline script in index.html sets data-theme
-   synchronously before paint, so this only matters if JS is disabled. */
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) {
-    color-scheme: light;
-    --bg: #f7f4ec;
-    --card: #fffefb;
-    --card2: #efebe0;
-    --text: #0e1217;
-    --muted: #606a75;
-    --faint: #818890;
-    --line: rgba(16, 22, 28, 0.11);
-    --strong: rgba(16, 22, 28, 0.19);
-    --accent: #15694b;
-    --ink: #fff;
-    --shadow: 0 26px 70px rgba(60, 50, 30, 0.1);
-  }
+  --max: 1180px;
+  --mono: 'DM Mono', ui-monospace, monospace;
+  --display: 'Fraunces', 'Times New Roman', serif;
 }
 
 * {
@@ -195,29 +161,6 @@ button {
 .text-link svg {
   width: 13px;
   height: 13px;
-}
-
-.nav-icon-btn {
-  height: 40px;
-  min-width: 40px;
-  padding: 0 11px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: transparent;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.12s ease;
-}
-
-.nav-icon-btn:active {
-  transform: scale(0.9);
-  transition-duration: 0.08s;
-}
-
-.nav-icon-btn svg {
-  width: 17px;
-  height: 17px;
 }
 
 /* ---------- Scroll reveal ----------

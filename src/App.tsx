@@ -14,7 +14,6 @@ import {
   Credits,
   studyUrl,
 } from './Pages';
-import ThemeToggle from './components/ThemeToggle';
 import CommandPalette from './components/CommandPalette';
 import Resources from './components/Resources';
 import './Editorial.css';
@@ -169,7 +168,6 @@ function App() {
           >
             Contact
           </a>
-          <ThemeToggle />
         </nav>
         <main id="main" tabIndex={-1}>
           {page ? (

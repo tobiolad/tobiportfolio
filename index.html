@@ -1,25 +1,15 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <script>
-      (function () {
-        try {
-          var stored = localStorage.getItem('theme');
-          var theme = stored === 'light' || stored === 'dark'
-            ? stored
-            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-          document.documentElement.setAttribute('data-theme', theme);
-        } catch (e) {}
-        document.documentElement.classList.add('js-reveal');
-      })();
-    </script>
+    <script>document.documentElement.classList.add('js-reveal');</script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="manifest" href="/manifest.json">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="alternate icon" href="/images/logo.png">
     <link rel="apple-touch-icon" href="/images/logo.png">
-    <meta name="theme-color" content="#090c11">
+    <meta name="color-scheme" content="only light">
+    <meta name="theme-color" content="#fbfcfa">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

@@ -9,5 +9,4 @@ export { default as Metrics } from './Metrics';
 export { default as ExperienceLogos } from './ExperienceLogos';
 export { default as Focus } from './Focus';
 export { default as Publications } from './Publications';
-export { default as ThemeToggle } from './ThemeToggle';
 export { default as CommandPalette } from './CommandPalette';

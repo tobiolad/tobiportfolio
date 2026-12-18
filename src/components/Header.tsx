@@ -1,7 +1,6 @@
 import { useRef } from 'react';
 import { scrollToSection, scrollToTop } from '../utilities';
 import { IconSearch, IconArrow, IconArrowUpRight, SocialIcon } from './Icons';
-import ThemeToggle from './ThemeToggle';
 import { profile } from '../data/portfolio';
 import { useHeroIntro, useTiltPortrait } from '../motion';
 
@@ -41,7 +40,6 @@ const Header = ({ onOpenPalette }: { onOpenPalette: () => void }) => {
                <button onClick={onOpenPalette} aria-label="Open quick navigation" className="palette-trigger">
                   <IconSearch /><small>⌘K</small>
                </button>
-               <ThemeToggle />
             </div>
          </nav>
 

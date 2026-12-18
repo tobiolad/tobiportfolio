@@ -5,7 +5,7 @@ The original Vite site has a single public path (/). Keep #top, #main, #home, #w
 - 16 existing projects in src/data/portfolio.ts. Retain every title in the project index, including the past venture and its agent. Add the self-review article separately. Show all five original fields for each of the six public case studies. The Inscend case study and Source Agent are also accessible from #inscend.
 - 13 roles, education, capabilities and five programs move to career detail. Retain all 23 recommendations. The original six logos, five metrics, two focus entries and About text are on #career.
 - Nine publications and recognition items and five newsletter entries move to the reading list. The LinkedIn newsletter and Kit resource remain separate on the homepage.
-- Keep email, LinkedIn, GitHub, X, keyboard navigation and theme control. Retain the real portrait on the career page.
+- Keep email, LinkedIn, GitHub, X, keyboard navigation and a light-only color scheme. Retain the real portrait on the career page.
 - Review older venture references in projects, career, publication copy, generated noscript fallback and public/llms.txt before release. All projects remain available.
 
 ## Evidence
